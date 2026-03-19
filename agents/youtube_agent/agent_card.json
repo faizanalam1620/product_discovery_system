@@ -1,0 +1,17 @@
+{
+  "agent_id": "youtube-review-agent",
+  "name": "YouTube Product Review Agent",
+  "version": "1.0.0",
+  "description": "Processes YouTube product reviews, enables RAG-based chat, and extracts product information",
+  "capabilities": [
+    "transcribe",
+    "chat",
+    "extract_product",
+    "similar_products",
+    "find_similar_products",
+    "invoke"
+  ],
+  "endpoints": {
+    "http": "http://localhost:18001"
+  }
+}

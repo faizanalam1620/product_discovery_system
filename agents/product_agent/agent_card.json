@@ -1,0 +1,21 @@
+{
+  "agent_id": "product-discovery-agent",
+  "name": "Product Discovery Agent",
+  "version": "1.0.0",
+  "description": "Searches product catalogs and returns structured product information",
+  "capabilities": [
+    "search_products",
+    "get_product_details",
+    "recommend_by_features",
+    "plan_and_search_products"
+  ],
+  "endpoints": {
+    "http": "http://localhost:8002",
+    "mcp": "stdio"
+  },
+  "mcp_config": {
+    "transport": "stdio",
+    "command": "python",
+    "args": ["-m", "agents.product_agent.mcp_server"]
+  }
+}

@@ -1,0 +1,47 @@
+[project]
+name = "product-discovery-system"
+version = "0.1.0"
+description = "Federated Multi-Agent Product Discovery System"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Faizan Alam"}
+]
+
+# Note: This project uses a distributed dependency management approach.
+# Each service (YouTube Agent, Product Agent, Orchestrator) has its own
+# requirements.txt file in its respective directory to allow independent
+# deployment and isolation of dependencies.
+#
+# To install dependencies for a specific service:
+#   - YouTube Agent: pip install -r agents/youtube_agent/requirements.txt
+#   - Product Agent: pip install -r agents/product_agent/requirements.txt
+#   - Orchestrator: pip install -r orchestrator/requirements.txt
+#
+# For development tools across all services, use:
+#   pip install -r agents/youtube_agent/requirements.txt
+#   pip install -r agents/product_agent/requirements.txt
+#   pip install -r orchestrator/requirements.txt
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "pytest-env", "black", "ruff"]
+
+[tool.pytest.ini_options]
+env = ["LLM_PROVIDER=ollama"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
